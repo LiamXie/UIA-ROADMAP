@@ -1,0 +1,17 @@
+{$CADDY_ADDRESS} {
+    root * /srv
+    encode gzip
+
+    handle /api/* {
+        reverse_proxy server:4000
+    }
+
+    handle /socket.io/* {
+        reverse_proxy server:4000
+    }
+
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}
